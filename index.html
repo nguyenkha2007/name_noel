@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#051626" />
+    <title>Merry Christmas — Nguyễn Thị Hà Giang</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="dark">
+    <div class="bg-sky"></div>
+    <div class="bokeh-layer" id="bokehLayer"></div>
+    <canvas id="particles"></canvas>
+
+    <!-- Tuần lộc kéo xe trượt tuyết SVG lướt ngang bầu trời -->
+    <div class="santa-fly" aria-hidden="true">
+      <div class="magic-trail">✦ · ✧ · ✦ · ✧</div>
+      <svg class="sleigh-svg" viewBox="0 0 260 86" width="210" height="70">
+        <line
+          x1="88"
+          y1="54"
+          x2="146"
+          y2="45"
+          stroke="#ffd166"
+          stroke-width="1.6"
+          stroke-dasharray="3 2"
+        />
+        <line
+          x1="88"
+          y1="58"
+          x2="146"
+          y2="52"
+          stroke="#fff3d6"
+          stroke-width="1.2"
+          opacity="0.8"
+        />
+
+        <g class="sleigh-group">
+          <path d="M154 52 C148 34, 174 30, 178 52 Z" fill="#e63946" />
+          <rect x="158" y="34" width="12" height="5" rx="2" fill="#ffd166" />
+
+          <rect x="176" y="36" width="16" height="16" rx="6" fill="#ef233c" />
+          <rect x="176" y="45" width="16" height="3.5" fill="#1d2d44" />
+          <rect x="181" y="44.5" width="5" height="4.5" rx="1" fill="#ffd166" />
+          <circle cx="184" cy="30" r="6.5" fill="#ffe5d9" />
+          <path
+            d="M178 31 C178 38, 190 38, 190 31 C187 33, 181 33, 178 31 Z"
+            fill="#ffffff"
+          />
+          <path d="M177 27 C179 18, 191 18, 194 26 L177 27 Z" fill="#ef233c" />
+          <rect
+            x="176"
+            y="25.5"
+            width="16"
+            height="3.5"
+            rx="1.7"
+            fill="#ffffff"
+          />
+          <circle cx="195" cy="26" r="2.6" fill="#ffffff" />
+
+          <path
+            d="M146 48 L198 48 C202 48, 204 43, 206 40 L209 42 C206 48, 202 53, 196 53 L148 53 C143 53, 140 48, 139 42 L142 41 C143 45, 144 48, 146 48 Z"
+            fill="#ffd166"
+          />
+          <path
+            d="M136 60 L202 60 C208 60, 212 55, 212 49 L209 49 C209 54, 206 57, 201 57 L145 57 L145 53 L142 53 L142 57 L136 57 C132 57, 130 54, 130 50 L127 50 C127 56, 131 60, 136 60 Z"
+            fill="#ffb703"
+          />
+          <line
+            x1="188"
+            y1="53"
+            x2="188"
+            y2="57"
+            stroke="#ffb703"
+            stroke-width="3"
+          />
+        </g>
+
+        <g class="reindeer-group">
+          <path
+            d="M44 50 L38 47"
+            stroke="#8d5524"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <path
+            class="leg-back"
+            d="M48 60 L43 72 L40 72"
+            fill="none"
+            stroke="#6f3f18"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            class="leg-front"
+            d="M74 60 L81 71 L85 71"
+            fill="none"
+            stroke="#8d5524"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <ellipse cx="61" cy="54" rx="17" ry="9.5" fill="#8d5524" />
+          <ellipse
+            cx="62"
+            cy="56"
+            rx="10"
+            ry="5"
+            fill="#c68642"
+            opacity="0.55"
+          />
+
+          <path d="M73 49 L83 35 L91 38 L83 53 Z" fill="#8d5524" />
+          <ellipse
+            cx="89"
+            cy="38"
+            rx="8"
+            ry="5.5"
+            transform="rotate(-12 89 38)"
+            fill="#8d5524"
+          />
+          <ellipse
+            cx="81"
+            cy="32"
+            rx="4.5"
+            ry="2"
+            transform="rotate(-28 81 32)"
+            fill="#6f3f18"
+          />
+
+          <path
+            d="M83 32 L80 21 M80 25 L75 22 M81 23 L84 19 M87 32 L90 21 M90 25 L95 22 M89 23 L87 18"
+            fill="none"
+            stroke="#fde68a"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+
+          <circle cx="88" cy="36" r="1.4" fill="#111827" />
+          <circle cx="96.5" cy="38.5" r="3.1" fill="#ff2a55" />
+          <circle cx="95.7" cy="37.6" r="1" fill="#ffffff" opacity="0.85" />
+        </g>
+      </svg>
+    </div>
+
+    <main class="experience">
+      <div class="snow-ground"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#">
+          <span class="brand-mark">✦</span>
+          <span>NO<span class="brand-light">EL · ATELIER</span></span>
+        </a>
+
+        <div class="header-actions">
+          <button
+            class="pill-btn"
+            id="musicToggle"
+            type="button"
+            aria-pressed="false"
+            title="Bật hoặc tắt nhạc Giáng Sinh"
+          >
+            <span class="pill-icon" id="musicIcon">🔇</span>
+            <span id="musicLabel">Nhạc: Tắt</span>
+          </button>
+
+          <button
+            class="pill-btn"
+            id="themeToggle"
+            type="button"
+            aria-pressed="false"
+            title="Đổi giao diện Sáng / Tối"
+          >
+            <span class="pill-icon" id="themeIcon">☀️</span>
+            <span id="themeLabel">Sáng</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow"><span></span> WINTER WONDERLAND <span></span></div>
+        <h1>Warmth in <em>winter.</em></h1>
+        <p class="intro">
+          Giáng Sinh an lành và rạng rỡ gửi đến Nguyễn Thị Hà Giang.
+        </p>
+
+        <div class="stage">
+          <div class="stage-orbit orbit-one"></div>
+          <div class="stage-orbit orbit-two"></div>
+          <div class="stage-glow"></div>
+
+          <div class="side-decor side-left" aria-hidden="true">
+            <span class="decor-item">🎅🏽</span>
+            <span class="decor-item">☃️</span>
+          </div>
+          <div class="side-decor side-right" aria-hidden="true">
+            <span class="decor-item">🤶🏽</span>
+            <span class="decor-item">☃️</span>
+          </div>
+
+          <div class="star-wrap" id="starWrap">
+            <div class="star-halo"></div>
+            <div class="main-star">🌟</div>
+          </div>
+
+          <div class="name-output" id="output" aria-live="polite"></div>
+
+          <div class="signature" id="signature">
+            <span class="signature-line"></span>
+            <span>PEACE · JOY · MERRY CHRISTMAS</span>
+            <span class="signature-line"></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button
+            class="replay-button"
+            id="replay"
+            type="button"
+            title="Gửi lại lời chúc"
+          >
+            <span class="play-icon">❤️</span>
+            <span>Gửi lời chúc Giáng Sinh</span>
+          </button>
+          <div class="progress-area">
+            <div class="progress-track">
+              <div class="progress-fill" id="progress"></div>
+            </div>
+            <span id="progressText">READY</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>🎄 MERRY XMAS</span>
+        <span class="footer-center">❄</span>
+        <span>NGUYỄN THỊ HÀ GIANG</span>
+      </footer>
+    </main>
+
+    <audio id="bgMusic" loop preload="metadata"></audio>
+    <script src="script.js"></script>
+  </body>
+</html>
